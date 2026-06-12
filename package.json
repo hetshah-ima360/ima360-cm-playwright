@@ -1,0 +1,21 @@
+{
+  "name": "ima360-commitment-metrics-playwright",
+  "version": "1.1.0",
+  "description": "Data-driven Playwright automation for IMA360 Commitment Metrics. One contract per Description in Excel, with multiple grid rows supported per contract.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:cm": "mkdir -p logs && playwright test tests/create-commitment.spec.ts --headed 2>&1 | tee \"logs/run-$(date +%Y%m%d-%H%M%S).log\"",
+    "test:cm:nolog": "playwright test tests/create-commitment.spec.ts --headed",
+    "logs:latest": "ls -t logs/*.log | head -1 | xargs cat",
+    "logs:open": "open logs",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "@types/node": "^20.11.0",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.4.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.2/xlsx-0.20.2.tgz"
+  }
+}
